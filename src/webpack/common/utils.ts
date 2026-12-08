@@ -18,6 +18,7 @@
 
 import { Logger } from "@utils/Logger";
 import * as t from "@vencord/discord-types";
+import type { DraftType } from "@vencord/discord-types/enums";
 import { _resolveReady, filters, findByCode, findByCodeLazy, findByPropsLazy, findLazy, mapMangledModuleLazy, waitFor } from "@webpack";
 import type * as TSPattern from "ts-pattern";
 
@@ -86,7 +87,7 @@ export const UserUtils = {
 
 export const UploadManager = findByPropsLazy("clearAll", "addFile");
 export const UploadHandler = {
-    promptToUpload: findByCodeLazy("Unexpected mismatch between files and file metadata") as (files: File[], channel: t.Channel, draftType: Number) => Promise<void>
+    promptToUpload: findByCodeLazy("Unexpected mismatch between files and file metadata") as (files: File[], channel: t.Channel, draftType: DraftType) => Promise<void>
 };
 
 export const ApplicationAssetUtils = mapMangledModuleLazy("getAssetImage: size must === [", {
@@ -149,7 +150,6 @@ export const ColorUtils = mapMangledModuleLazy("Invalid hex color format", {
 export const ImageUtils = mapMangledModuleLazy("Input data is not a valid image.", {
     extractColors: filters.byCode('"number"==typeof'),
     fileToDataURL: filters.byCode("Result must be a string"),
-    dataURLToBlob: filters.byCode("new Uint8Array("),
     dataURLToFile: filters.byCode("new File(["),
     fitDimensions: filters.byCode("minWidth:", "minHeight:"),
     loadImage: filters.byCode('addEventListener("load"'),

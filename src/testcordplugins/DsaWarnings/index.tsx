@@ -12,7 +12,6 @@ import { classes } from "@utils/misc";
 import { useAwaiter } from "@utils/react";
 import definePlugin from "@utils/types";
 import type { User } from "@vencord/discord-types";
-import { findCssClassesLazy } from "@webpack";
 import { Clickable, useState } from "../_support/webpack";
 
 import { buildDsaBrowseUrl, fetchActiveWarnings, getActionTags, getActiveRestrictionLabels, invalidateWarnings, openLookupWindow } from "./api";
@@ -35,7 +34,6 @@ function ApiKeyNotice() {
 }
 
 const cl = classNameFactory("vc-dsa-warnings-");
-const DMSideBarClasses = findCssClassesLazy("widgetPreviews");
 const MAX_VISIBLE_CARDS = 4;
 function getColorBrightness(color: number) {
     const red = (color >> 16) & 0xff;
@@ -447,7 +445,7 @@ const DsaWarningsCollection = ErrorBoundary.wrap(function DsaWarningsCollection(
     );
 
     return isSideBar
-        ? <div className={classes(DMSideBarClasses.widgetPreviews, cl("sidebar"))}>{content}</div>
+        ? <div className={cl("sidebar")}>{content}</div>
         : content;
 }, { noop: true });
 

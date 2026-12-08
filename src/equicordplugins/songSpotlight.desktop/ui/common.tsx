@@ -12,17 +12,17 @@ import { Tooltip } from "@webpack/common";
 import { ComponentType, HTMLAttributes, JSX } from "react";
 
 export const OverlayClasses = findCssClassesLazy("overlay", "inner", "outer");
-export const ContainerClasses = findCssClassesLazy(
+export const ProfileCardContainerClasses = findCssClassesLazy(
     "breadcrumb",
     "innerContainer",
     "icons",
     "icon",
     "displayCount",
     "displayCountText",
+    "displayCountTextColor"
 );
 export const CardClasses = findCssClassesLazy("card", "headerText", "headerContextMenu");
 export const WidgetClasses = findCssClassesLazy("tabPanelScroller", "tabListScroller");
-export const DMSideBarClasses = findCssClassesLazy("widgetPreviews");
 export const ProfileCardClasses = findCssClassesLazy("cardsList", "firstCardContainer", "card", "container");
 
 export enum SpinnerTypes {

@@ -284,6 +284,7 @@
 
 .vc-cpwm-button-link {
     display: inline-flex;
+    background-color: var(--vc-cpwm-button-color);
     min-height: 34px;
     align-items: center;
     justify-content: center;

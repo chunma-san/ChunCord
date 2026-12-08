@@ -104,7 +104,7 @@
     "src/testcordplugins/DeadMembers/style.css": "1e178305edbbf13ac547de011477380b0f7c7f2b28874eae454e06a6ba0329c7",
     "src/testcordplugins/DiscordLock/index.ts": "3d747ffbd2a6de9c50623dbdfd3a11a5706c19c0ea20cd0deee7d8af5a1bd03b",
     "src/testcordplugins/DsaWarnings/api.ts": "02340e88cc81df98543a090586043a7df8bbce47c4533785ecd3c58ca21b0cca",
-    "src/testcordplugins/DsaWarnings/index.tsx": "5941c462357cbe77ab5a4aa036edb9a997559472311bb255cab0c56f3bcf44f0",
+    "src/testcordplugins/DsaWarnings/index.tsx": "73ed20b68ca5fa642af513fd727ac618069de766baeae224d3dc5a77e509b97a",
     "src/testcordplugins/DsaWarnings/native.ts": "cb246675b13f07cca7770ed25849c96769bc656dbb4c9adf815af6d3a4447aef",
     "src/testcordplugins/DsaWarnings/settings.ts": "63cd3f4f37451ab997fe64c4b9f6a888e0c8e4f1fab060dfd5d0deb35212a9c4",
     "src/testcordplugins/DsaWarnings/style.css": "3253d3a121fb4870f523f632552ad85a7ee00794d2e0f71b1546443274de88b5",

@@ -6,7 +6,8 @@
 
 import "./style.css";
 
-import { Devs, EquicordDevs } from "@utils/constants";
+import ErrorBoundary from "@components/ErrorBoundary";
+import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 import { Channel } from "@vencord/discord-types";
 import { GuildStore, React, SelectedGuildStore } from "@webpack/common";
@@ -33,7 +34,7 @@ export default definePlugin({
     name: "ChannelBadges",
     description: "Adds badges to channels based on their type",
     tags: ["Appearance", "Customisation", "Servers"],
-    authors: [EquicordDevs.creations, Devs.thororen],
+    authors: [Devs.creations, Devs.thororen],
     settings,
     patches: [
         // TY TypingIndicator
@@ -42,7 +43,7 @@ export default definePlugin({
             find: "UNREAD_IMPORTANT:",
             replacement: {
                 match: /\.Children\.count.+?:null(?<=,channel:(\i).+?)/,
-                replace: "$&,$self.renderChannelBadges($1)"
+                replace: "$&,$self.renderChannelBadges({channel:$1})"
             }
         },
         // Threads
@@ -50,11 +51,11 @@ export default definePlugin({
             find: "18V16H9v2H6Zm3",
             replacement: {
                 match: /mentionsCount:\i.+?null(?<=channel:(\i).+?)/,
-                replace: "$&,$self.renderChannelBadges($1)"
+                replace: "$&,$self.renderChannelBadges({channel:$1})"
             }
         }
     ],
-    renderChannelBadges(channel: Channel) {
+    renderChannelBadges: ErrorBoundary.wrap(({ channel }: { channel: Channel; }) => {
         if (!channel || !isEnabled(channel.type)) return null;
 
         const { type, nsfw, threadMetadata } = channel;
@@ -88,5 +89,5 @@ export default definePlugin({
         }
 
         return <div className="badge-container">{badges}</div>;
-    }
+    }, { noop: true })
 });

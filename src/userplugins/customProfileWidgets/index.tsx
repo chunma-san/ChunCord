@@ -158,8 +158,8 @@ interface NativeWidget {
     items: NativeWidgetItem[];
 }
 
-const WIDGET_KEYS = ["widgets"] as const;
-const NATIVE_KEYS = ["nativeWidgets"] as const;
+const WIDGET_KEYS: ["widgets"] = ["widgets"];
+const NATIVE_KEYS: ["nativeWidgets"] = ["nativeWidgets"];
 
 let observer: MutationObserver | null = null;
 let scanFrame: number | null = null;
@@ -1081,15 +1081,12 @@ function WidgetButtons({ widget }: { widget: CustomWidget; }) {
                 if (!link) return null;
 
                 return (
-                    <MaskedLink
-                        key={button.id}
-                        href={link}
-                        className="vc-cpwm-button-link"
-                        style={{ backgroundColor: button.color || widget.accentColor }}
-                    >
-                        {!!button.icon && <WidgetIcon value={button.icon} className="vc-cpwm-button-icon" />}
-                        <span>{button.label || "open"}</span>
-                    </MaskedLink>
+                    <span key={button.id} style={{ display: "contents", ["--vc-cpwm-button-color" as string]: button.color || widget.accentColor }}>
+                        <MaskedLink href={link} className="vc-cpwm-button-link">
+                            {!!button.icon && <WidgetIcon value={button.icon} className="vc-cpwm-button-icon" />}
+                            <span>{button.label || "open"}</span>
+                        </MaskedLink>
+                    </span>
                 );
             })}
         </div>
@@ -3097,19 +3094,20 @@ function WidgetManager() {
 const settings = definePluginSettings({
     widgets: {
         type: OptionType.CUSTOM,
+        description: "Locally saved custom profile widgets.",
         default: [] as CustomWidget[],
         hidden: true
     },
 
     nativeWidgets: {
         type: OptionType.CUSTOM,
+        description: "Locally saved profile widgets based on Discord's layouts.",
         default: [] as NativeWidget[],
         hidden: true
     },
 
     widgetManager: {
         type: OptionType.COMPONENT,
-        description: "manage your custom profile widgets",
         component: WidgetManager
     }
 });
