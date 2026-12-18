@@ -2189,11 +2189,10 @@ export default definePlugin({
     patches: [
         {
             // Патч для добавления кнопки в панель (рядом с микрофоном/наушниками)
-            find: ".DISPLAY_NAME_STYLES_COACHMARK),",
+            find: "accountContainerRef:this.containerRef",
             replacement: {
-                // Матчим начало массива children после чего угодно, главное чтобы был accountContainerRef дальше
-                match: /(children:\[)(.{0,150}?)(accountContainerRef)/,
-                replace: "$1$self.StreamPreviewPanelButton(arguments[0]),$2$3"
+                match: /(children:\[)\(0,(\i\.jsx)\)(?=\(\i\.\i,\{nameplate:[^}]*\.ACCOUNT\}\))/,
+                replace: "$1(0,$2)($self.StreamPreviewPanelButton,this.props),(0,$2)"
             }
         },
         {

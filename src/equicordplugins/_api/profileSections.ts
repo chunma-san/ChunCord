@@ -16,8 +16,8 @@ export default definePlugin({
         {
             find: ".SIDEBAR,disableToolbar:",
             replacement: {
-                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id)\}\)\}\))(?=.{0,100}user:\i,widgets:)/,
-                replace: "$1,Vencord.Api.ProfileSections.renderProfileSections({userId:$2,isSideBar:true})",
+                match: /(\(0,\i\.jsx\)\(\i\.\i,\{user:(\i),onOpenProfile:\i,includeWishlist:!1,exposureLocation:"UserProfileSidebar"\}\))/,
+                replace: "$1,Vencord.Api.ProfileSections.renderProfileSections({userId:$2.id,isSideBar:true})",
             }
         },
         // user profile modal v2
