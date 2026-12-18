@@ -116,6 +116,7 @@ function normalizeDisplayNameStyles(value: DisplayNameStylesLike | null | undefi
 export async function imageUrlToBase64(url: string): Promise<string | null> {
     try {
         const response = await fetch(url);
+        if (!response.ok) return null;
         const blob = await response.blob();
         return await new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -126,6 +127,19 @@ export async function imageUrlToBase64(url: string): Promise<string | null> {
     } catch {
         return null;
     }
+}
+
+const UPLOAD_LIMIT = 10 * 1024 * 1024;
+
+async function fetchUnderLimit(baseUrl: string, size: number): Promise<string | null> {
+    let smallest: string | null = null;
+    for (const url of [`${baseUrl}?size=${size}`, `${baseUrl}?size=${size / 2}`, baseUrl]) {
+        const result = await imageUrlToBase64(url);
+        if (!result) continue;
+        if ((result.length - result.indexOf(",") - 1) * 3 / 4 <= UPLOAD_LIMIT) return result;
+        if (!smallest || result.length < smallest.length) smallest = result;
+    }
+    return smallest;
 }
 
 async function processImage(imageData: ImageInput, userId: string, type: "avatar" | "banner", guildId?: string, useGuildPath?: boolean): Promise<string | null> {
@@ -145,13 +159,13 @@ async function processImage(imageData: ImageInput, userId: string, type: "avatar
         const size = type === "banner" ? 1024 : 512;
         const urlPath = type === "banner" ? "banners" : "avatars";
         const guildPath = guildId ? `guilds/${guildId}/users/${userId}/${type === "banner" ? "banners" : "avatars"}` : urlPath;
-        const guildUrl = `https://cdn.discordapp.com/${guildPath}/${imageData}.${isAnimated ? "gif" : "png"}?size=${size}`;
-        const globalUrl = `https://cdn.discordapp.com/${urlPath}/${userId}/${imageData}.${isAnimated ? "gif" : "png"}?size=${size}`;
+        const guildUrl = `https://cdn.discordapp.com/${guildPath}/${imageData}.${isAnimated ? "gif" : "png"}`;
+        const globalUrl = `https://cdn.discordapp.com/${urlPath}/${userId}/${imageData}.${isAnimated ? "gif" : "png"}`;
         if (useGuildPath && guildId) {
-            const guildResult = await imageUrlToBase64(guildUrl);
+            const guildResult = await fetchUnderLimit(guildUrl, size);
             if (guildResult) return guildResult;
         }
-        return await imageUrlToBase64(globalUrl);
+        return await fetchUnderLimit(globalUrl, size);
     }
 
     return null;

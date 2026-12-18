@@ -103,8 +103,8 @@ export const NavigationRouter: t.NavigationRouter = mapMangledModuleLazy("transi
     back: filters.byCode("goBack()"),
     forward: filters.byCode("goForward()"),
 });
-export const ChannelRouter: t.ChannelRouter = mapMangledModuleLazy('"Thread must have a parent ID."', {
-    transitionToChannel: filters.byCode(".openTextInVoiceIfVoiceChannel"),
+export const ChannelRouter: t.ChannelRouter = mapMangledModuleLazy(/\.openTextInVoiceIfVoiceChannel|"transitionToChannelFromDirectNavigation"|"Thread must have a parent ID\."/, {
+    transitionToChannel: filters.byCode(/\.openTextInVoiceIfVoiceChannel|"transitionToChannelFromDirectNavigation"/),
     transitionToThread: filters.byCode('"Thread must have a parent ID."')
 });
 
