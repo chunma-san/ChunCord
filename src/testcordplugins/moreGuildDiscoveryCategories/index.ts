@@ -17,10 +17,10 @@ export default definePlugin({
     tags: ["Servers","Utility"],
     patches: [
         {
-            find: "DISCOVERY_SIDEBAR_CATEGORIES.",
+            find: '"GuildDiscoveryCategoryStore"',
             replacement: {
-                match: /\i\.DISCOVERY_SIDEBAR_CATEGORIES(\.slice\(1\)|\.map\(\i=>\i\.find\(\i=>\i\.categoryId===\i\)\))/g,
-                replace: "this.getAllCategories()",
+                match: /((?:getDiscoveryCategories|getClanDiscoveryCategories)\(\)\{let \i=)\i\.\i\.map\(\i=>\i\.find\(\i=>\i\.categoryId===\i\)\)\.filter\(\i\.\i\)/g,
+                replace: "$1this.getAllCategories()",
             },
         },
         // Use the "Discover" icon for only the home page
